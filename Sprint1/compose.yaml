@@ -1,0 +1,6 @@
+services:
+  demo:
+    build:
+      context: .
+      dockerfile: Demo.Dockerfile
+    pids_limit: 800
