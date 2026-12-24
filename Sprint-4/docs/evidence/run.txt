@@ -1,0 +1,26 @@
+NAME        IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+s4-app-1    s4-app                 "python -m uvicorn m…"   app       14 seconds ago   Up 11 seconds (healthy)   127.0.0.1:8080->8080/tcp
+s4-core-1   s4-core                "campusbook --serve …"   core      14 seconds ago   Up 14 seconds (healthy)   
+s4-db-1     postgres:16-bookworm   "docker-entrypoint.s…"   db        14 seconds ago   Up 14 seconds (healthy)   5432/tcp
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 7.218s
+
+OK
+ id |    day     | hour |   state   
+----+------------+------+-----------
+  5 | 2026-12-15 |   13 | rejected
+  4 | 2026-12-15 |   12 | cancelled
+  3 | 2026-12-15 |   11 | cancelled
+  2 | 2026-12-15 |   10 | cancelled
+  1 | 2026-12-15 |   10 | cancelled
+(5 rows)
+
+booking decision=BUSY
+booking decision=GRANTED
+booking decision=GRANTED
+booking decision=UNSAFE
+booking decision=GRANTED
+booking decision=GRANTED
+mode=unsafe requests=500 slots=20 granted=500 busy=0 occupied=20 duplicate_grants=480 elapsed_ms=246
+mode=safe requests=500 slots=20 granted=20 busy=480 occupied=20 duplicate_grants=0 elapsed_ms=67
