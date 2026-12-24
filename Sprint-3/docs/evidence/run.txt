@@ -1,0 +1,24 @@
+NAME        IMAGE                  COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+s3-app-1    s3-app                 "python -m uvicorn m…"   app       15 seconds ago   Up 9 seconds (healthy)    127.0.0.1:8080->8080/tcp
+s3-core-1   s3-core                "campusbook --serve …"   core      15 seconds ago   Up 15 seconds (healthy)   
+s3-db-1     postgres:16-bookworm   "docker-entrypoint.s…"   db        15 seconds ago   Up 15 seconds (healthy)   5432/tcp
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 6.288s
+
+OK
+ id |    day     | hour |   state   
+----+------------+------+-----------
+  5 | 2026-12-15 |   13 | rejected
+  4 | 2026-12-15 |   12 | cancelled
+  3 | 2026-12-15 |   11 | cancelled
+  2 | 2026-12-15 |   10 | cancelled
+  1 | 2026-12-15 |   10 | cancelled
+(5 rows)
+
+booking decision=BUSY
+booking decision=GRANTED
+booking decision=GRANTED
+booking decision=UNSAFE
+booking decision=GRANTED
+booking decision=GRANTED
